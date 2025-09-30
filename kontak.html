@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kontak — Agung Dev</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --accent:#6EE7B7;
+      --accent2:#60A5FA;
+      --muted:rgba(255,255,255,0.65);
+      --glass: rgba(255,255,255,0.06);
+      --shadow:0 10px 30px rgba(0,0,0,0.5);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+    body{background:linear-gradient(180deg,#0f1724,#1a2335);color:#fff;overflow-x:hidden;}
+
+    /* Topbar */
+    .topbar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+      padding:15px 20px;background:rgba(255,255,255,0.05);backdrop-filter:blur(8px);box-shadow:var(--shadow);z-index:100;}
+    .brand{font-size:18px;font-weight:600;}
+
+    /* Hamburger */
+    .hamburger{width:30px;height:22px;position:relative;cursor:pointer;transition:.3s}
+    .hamburger span{position:absolute;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));
+      border-radius:3px;transition:.3s}
+    .hamburger span:nth-child(1){top:0}
+    .hamburger span:nth-child(2){top:9px}
+    .hamburger span:nth-child(3){bottom:0}
+    .hamburger.active span:nth-child(1){transform:rotate(45deg);top:9px}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:nth-child(3){transform:rotate(-45deg);bottom:9px}
+
+    /* Sidebar */
+    .sidebar{position:fixed;top:60px;left:-250px;width:220px;height:100%;background:rgba(20,30,50,0.95);
+      box-shadow:var(--shadow);padding:20px;transition:.4s;z-index:99;border-top-right-radius:12px;border-bottom-right-radius:12px;}
+    .sidebar.show{left:0}
+    .sidebar a{display:block;padding:10px;color:var(--muted);margin-bottom:8px;border-radius:8px;transition:.3s;text-decoration:none;}
+    .sidebar a:hover{background:rgba(255,255,255,0.08);color:#fff;transform:translateX(5px)}
+
+    /* Kontak */
+    .kontak{padding:100px 20px 60px;max-width:700px;margin:auto;text-align:center;}
+    .kontak h2{font-size:32px;margin-bottom:20px;}
+    .kontak p{font-size:16px;color:var(--muted);margin-bottom:15px;}
+    .kontak a{display:inline-block;margin:10px;padding:12px 20px;border-radius:10px;font-weight:600;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0f1724;text-decoration:none;transition:.3s}
+    .kontak a:hover{opacity:0.9;transform:scale(1.05);}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Jasa Pembuatan Web By Agung Dev</div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="sidebar" id="sidebar">
+    <a href="index.html">Beranda</a>
+    <a href="layanan.html">Layanan</a>
+    <a href="cnth.html">Harga</a>
+    <a href="#">Portfolio</a>
+    <a href="kontak.html" class="active">Kontak</a>
+  </div>
+
+  <section class="kontak">
+    <h2>Hubungi Kami</h2>
+    <p>Email: <a href="mailto:vinncraft9@gmail.com">vinncraft9@gmail.com</a></p>
+    <p>WhatsApp: <a href="https://wa.me/6285279278948" target="_blank">0852-7927-8948</a></p>
+    <br>
+    <a href="mailto:vinncraft9@gmail.com"><i class="fa-solid fa-envelope"></i> Kirim Email</a>
+    <a href="https://wa.me/6285279278948" target="_blank"><i class="fa-brands fa-whatsapp"></i> Chat WhatsApp</a>
+  </section>
+
+  <script>
+    const hamburger=document.getElementById('hamburger');
+    const sidebar=document.getElementById('sidebar');
+    hamburger.addEventListener('click',()=>{
+      hamburger.classList.toggle('active');
+      sidebar.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

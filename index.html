@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jasa Pembuatan Web — Agung Dev</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --accent:#6EE7B7;
+      --accent2:#60A5FA;
+      --muted:rgba(255,255,255,0.65);
+      --glass: rgba(255,255,255,0.06);
+      --shadow:0 10px 30px rgba(0,0,0,0.5);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+    html,body{background:linear-gradient(180deg,#0f1724,#1a2335);color:#fff;overflow-x:hidden;}
+
+    /* Topbar */
+    .topbar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:rgba(255,255,255,0.05);backdrop-filter:blur(8px);box-shadow:var(--shadow);z-index:100;}
+    .brand{font-size:18px;font-weight:600;}
+
+    /* Hamburger */
+    .hamburger{width:30px;height:22px;position:relative;cursor:pointer;transition:.3s}
+    .hamburger span{position:absolute;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:.3s}
+    .hamburger span:nth-child(1){top:0}
+    .hamburger span:nth-child(2){top:9px}
+    .hamburger span:nth-child(3){bottom:0}
+    .hamburger.active span:nth-child(1){transform:rotate(45deg);top:9px}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:nth-child(3){transform:rotate(-45deg);bottom:9px}
+
+    /* Sidebar */
+    .sidebar{position:fixed;top:60px;left:-250px;width:220px;height:100%;background:rgba(20,30,50,0.95);box-shadow:var(--shadow);padding:20px;transition:.4s;z-index:99;border-top-right-radius:12px;border-bottom-right-radius:12px;}
+    .sidebar.show{left:0}
+    .sidebar a{display:block;padding:10px;color:var(--muted);margin-bottom:8px;border-radius:8px;transition:.3s}
+    .sidebar a:hover{background:rgba(255,255,255,0.08);color:#fff;transform:translateX(5px)}
+
+    /* Hero */
+    .hero{margin-top:100px;text-align:center;padding:40px 20px;}
+    .hero h1{font-size:36px;margin-bottom:12px;}
+    .hero p{color:var(--muted);font-size:16px;margin-bottom:20px;}
+    .btn{padding:12px 20px;border:none;border-radius:10px;font-weight:600;cursor:pointer;transition:.3s}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0f1724}
+    .btn.primary:hover{opacity:0.9;transform:scale(1.05)}
+
+    /* Stats Section */
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      padding:50px 20px;
+      max-width:1000px;
+      margin:0 auto;
+    }
+    .stat-box{
+      background:var(--glass);
+      padding:30px 20px;
+      border-radius:15px;
+      text-align:center;
+      box-shadow:var(--shadow);
+      transition:.3s;
+      cursor:default;
+      min-height:160px; /* biar icon + teks gak ke cut */
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .stat-box:hover{transform:translateY(-5px);background:rgba(255,255,255,0.08);}
+    .stat-box i{
+      font-size:40px;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:12px;
+    }
+    .stat-box h3{font-size:28px;margin-bottom:8px;}
+    .stat-box p{color:var(--muted);font-size:14px;}
+
+    /* Responsive fix */
+    @media(max-width:900px){
+      .stats{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:600px){
+      .stats{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="brand">Jasa Pembuatan Web By Agung Dev</div>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <a href="index.html">Beranda</a>
+    <a href="cnth.html">Contoh Website</a>
+    <a href="#">Portfolio</a>
+    <a href="kontak.html">Kontak</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Bangun Website Impian Anda</h1>
+    <p>Kami menyediakan jasa pembuatan website profesional dengan desain modern dan responsif.</p>
+    <button class="btn primary">Hubungi Kami</button>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat-box">
+      <i class="fa-solid fa-users"></i>
+      <h3>12.5K</h3>
+      <p>Pengunjung Website</p>
+    </div>
+    <div class="stat-box">
+      <i class="fa-solid fa-star"></i>
+      <h3>4.9/5</h3>
+      <p>Rating Pelanggan</p>
+    </div>
+    <div class="stat-box">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <h3>1.2K</h3>
+      <p>Order Selesai</p>
+    </div>
+    <div class="stat-box">
+      <i class="fa-solid fa-code"></i>
+      <h3>350+</h3>
+      <p>Project Website</p>
+    </div>
+    <div class="stat-box">
+      <i class="fa-solid fa-briefcase"></i>
+      <h3>2.5+</h3>
+      <p>Tahun Pengalaman</p>
+    </div>
+    <div class="stat-box">
+      <i class="fa-solid fa-headset"></i>
+      <h3>24/7</h3>
+      <p>Dukungan Klien</p>
+    </div>
+  </section>
+
+  <script>
+    const hamburger=document.getElementById('hamburger');
+    const sidebar=document.getElementById('sidebar');
+    hamburger.addEventListener('click',()=>{
+      hamburger.classList.toggle('active');
+      sidebar.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>
